@@ -4,24 +4,16 @@ import scipy
 
 def read(filename):
     machines = []
-    def wiring_to_array(w, n):
-        #a = np.zeros(n, np.int64)
-        a = [0] * n
-        for i in w:
-            a[i] = 1
-        return a
 
     for l in open(filename):
         tokens = l.strip().split(" ")
         buttons_, joltages_ = tokens[1:-1], tokens[-1]
 
-        #joltages = np.array([int(v) for v in joltages_[1:-1].split(",")])
         joltages = [int(v) for v in joltages_[1:-1].split(",")]
         n = len(joltages)
 
-        #buttons = np.array([wiring_to_array([int(v) for v in b[1:-1].split(",")], n) for b in buttons_])
-        buttons = [wiring_to_array([int(v) for v in b[1:-1].split(",")], n) for b in buttons_]
-
+        buttons = [[int(v) for v in b[1:-1].split(",")] for b in buttons_]
+        buttons = [[1 if i in button else 0 for i in range(n)] for button in buttons]
         print(f"{buttons_=}, {joltages_=} {buttons=}, {joltages=}")
         machines.append((buttons, joltages))
     return machines
